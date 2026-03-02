@@ -1,0 +1,15 @@
+{"timestamp": "2025-03-01T10:15:23Z", "src_ip": "10.0.1.50", "dst_ip": "192.168.1.10", "level": "warning", "message": "Failed authentication attempt for user admin from 10.0.1.50", "source": "auth_server", "event_type": "auth_failure"}
+{"timestamp": "2025-03-01T10:15:24Z", "src_ip": "10.0.1.50", "dst_ip": "192.168.1.10", "level": "warning", "message": "Failed authentication attempt for user admin from 10.0.1.50", "source": "auth_server", "event_type": "auth_failure"}
+{"timestamp": "2025-03-01T10:15:25Z", "src_ip": "10.0.1.50", "dst_ip": "192.168.1.10", "level": "warning", "message": "Failed authentication attempt for user admin from 10.0.1.50", "source": "auth_server", "event_type": "auth_failure"}
+{"timestamp": "2025-03-01T10:15:26Z", "src_ip": "10.0.1.50", "dst_ip": "192.168.1.10", "level": "critical", "message": "Account lockout triggered for user admin after 3 failed attempts", "source": "auth_server", "event_type": "account_lockout"}
+{"timestamp": "2025-03-01T10:20:00Z", "src_ip": "10.0.1.50", "dst_ip": "192.168.1.20", "level": "info", "message": "Successful login for user service_acct from 10.0.1.50", "source": "auth_server", "event_type": "auth_success"}
+{"timestamp": "2025-03-01T10:22:15Z", "src_ip": "10.0.1.50", "dst_ip": "192.168.1.20", "level": "warning", "message": "PowerShell -EncodedCommand execution detected on host WS-2045", "source": "edr_agent", "event_type": "process_execution"}
+{"timestamp": "2025-03-01T10:23:00Z", "src_ip": "192.168.1.20", "dst_ip": "45.33.22.11", "level": "warning", "message": "Outbound connection to suspicious IP 45.33.22.11 on port 443", "source": "firewall", "event_type": "network_connection"}
+{"timestamp": "2025-03-01T10:25:00Z", "src_ip": "192.168.1.20", "dst_ip": "45.33.22.11", "level": "critical", "message": "Beacon-like periodic connection detected: 60s interval to 45.33.22.11", "source": "ndr_sensor", "event_type": "c2_beacon"}
+{"timestamp": "2025-03-01T10:30:00Z", "src_ip": "192.168.1.20", "dst_ip": "192.168.1.30", "level": "warning", "message": "SMB admin$ share access from 192.168.1.20 to 192.168.1.30 using service_acct", "source": "edr_agent", "event_type": "lateral_movement"}
+{"timestamp": "2025-03-01T10:35:00Z", "src_ip": "192.168.1.30", "dst_ip": "45.33.22.11", "level": "critical", "message": "Large data transfer detected: 500MB outbound to 45.33.22.11", "source": "dlp_sensor", "event_type": "data_exfiltration"}
+<113>Mar 01 11:00:00 fw-01 sshd[12345]: Failed password for invalid user root from 203.0.113.50 port 22
+<113>Mar 01 11:00:01 fw-01 sshd[12346]: Failed password for invalid user root from 203.0.113.50 port 22
+<113>Mar 01 11:00:02 fw-01 sshd[12347]: Failed password for invalid user admin from 203.0.113.50 port 22
+CEF:0|SecurityVendor|WAF|1.0|100|SQL Injection Detected|9|src=203.0.113.100 dst=10.0.0.5 spt=54321 dpt=443 msg=Union select attack blocked
+CEF:0|SecurityVendor|IDS|1.0|200|Suspicious DNS Query|6|src=10.0.1.75 dst=8.8.8.8 spt=53456 dpt=53 msg=High entropy subdomain query detected possible DNS tunneling

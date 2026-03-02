@@ -1,0 +1,21 @@
+text,label
+"Failed authentication attempt for user admin from 10.0.1.50",4
+"Successful login for user john from 10.0.0.1",1
+"PowerShell -EncodedCommand execution detected on host WS-2045",5
+"DNS query for google.com resolved to 142.250.80.46",1
+"Outbound connection to suspicious IP 45.33.22.11 on port 443",4
+"Beacon-like periodic connection detected 60s interval",5
+"User john accessed file report.pdf",1
+"SMB admin$ share access from compromised host",4
+"Large data transfer detected 500MB outbound",5
+"Scheduled task created for persistence mechanism",4
+"Normal HTTP GET request to /api/health",1
+"SQL injection attempt: UNION SELECT FROM users",5
+"Firewall allowed outbound HTTPS to cdn.example.com",1
+"Account lockout triggered after 5 failed attempts",3
+"Privilege escalation detected: sudo to root",5
+"DNS tunneling suspected: high entropy subdomain queries",4
+"Malware signature detected: Cobalt Strike beacon",5
+"Port scan detected from external IP 203.0.113.0",3
+"VPN connection established from known corporate IP",1
+"Ransomware encryption activity detected on file server",5

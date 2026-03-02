@@ -1,0 +1,160 @@
+{
+  "version": "1.0.0",
+  "framework": "MITRE ATT&CK v14",
+  "patterns": [
+    {
+      "id": "AP-001",
+      "name": "Credential Brute Force",
+      "tactic": "Credential Access",
+      "technique": "T1110",
+      "sub_techniques": ["T1110.001", "T1110.003", "T1110.004"],
+      "indicators": [
+        "Multiple failed login attempts from single IP",
+        "Password spray across multiple accounts",
+        "Credential stuffing from known breach lists"
+      ],
+      "log_patterns": [
+        "failed.*(?:login|auth|password).*(?:attempt|denied)",
+        "authentication.*failure.*count.*>\\s*\\d{2}",
+        "account.*lockout"
+      ],
+      "severity": "high",
+      "detection_window_seconds": 300,
+      "threshold": 5
+    },
+    {
+      "id": "AP-002",
+      "name": "PowerShell Execution",
+      "tactic": "Execution",
+      "technique": "T1059.001",
+      "sub_techniques": [],
+      "indicators": [
+        "Encoded PowerShell commands",
+        "Download cradle patterns",
+        "AMSI bypass attempts",
+        "Obfuscated command execution"
+      ],
+      "log_patterns": [
+        "powershell.*-(?:enc|e\\s|encodedcommand)",
+        "invoke-(?:expression|webrequest|restmethod)",
+        "iex.*\\(.*new-object.*net\\.webclient",
+        "bypass.*executionpolicy"
+      ],
+      "severity": "critical"
+    },
+    {
+      "id": "AP-003",
+      "name": "Lateral Movement via RDP/SMB",
+      "tactic": "Lateral Movement",
+      "technique": "T1021",
+      "sub_techniques": ["T1021.001", "T1021.002"],
+      "indicators": [
+        "RDP connections to multiple internal hosts",
+        "SMB share access from compromised account",
+        "PsExec or WMI remote execution"
+      ],
+      "log_patterns": [
+        "rdp.*connect.*(?:3389|internal)",
+        "smb.*(?:share|admin\\$|c\\$).*access",
+        "psexec|wmic.*process.*call.*create"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "AP-004",
+      "name": "Data Exfiltration",
+      "tactic": "Exfiltration",
+      "technique": "T1041",
+      "sub_techniques": ["T1041", "T1048"],
+      "indicators": [
+        "Large outbound data transfers",
+        "Connections to cloud storage services",
+        "DNS tunneling for data extraction",
+        "Encrypted channel to unknown external IP"
+      ],
+      "log_patterns": [
+        "(?:outbound|egress).*(?:bytes|size).*>\\s*\\d{8}",
+        "upload.*(?:mega|dropbox|drive|pastebin)",
+        "dns.*(?:txt|query).*length.*>\\s*\\d{3}"
+      ],
+      "severity": "critical"
+    },
+    {
+      "id": "AP-005",
+      "name": "Web Application Attack",
+      "tactic": "Initial Access",
+      "technique": "T1190",
+      "sub_techniques": [],
+      "indicators": [
+        "SQL injection attempts",
+        "Cross-site scripting payloads",
+        "Path traversal attempts",
+        "Command injection patterns"
+      ],
+      "log_patterns": [
+        "(?:union\\s+select|or\\s+1\\s*=\\s*1|;\\s*drop\\s)",
+        "<script>|javascript:|onerror=",
+        "\\.\\./\\.\\./|%2e%2e%2f",
+        ";\\s*(?:cat|ls|whoami|id|uname)\\s"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "AP-006",
+      "name": "Privilege Escalation",
+      "tactic": "Privilege Escalation",
+      "technique": "T1068",
+      "sub_techniques": ["T1068", "T1548.002"],
+      "indicators": [
+        "Exploitation of known CVE for local privilege escalation",
+        "UAC bypass attempts",
+        "Sudo abuse or misconfiguration exploitation"
+      ],
+      "log_patterns": [
+        "privilege.*escalat|sudo.*(?:root|ALL)",
+        "uac.*bypass|fodhelper|eventvwr",
+        "setuid|setgid.*(?:unexpected|modified)"
+      ],
+      "severity": "critical"
+    },
+    {
+      "id": "AP-007",
+      "name": "C2 Communication",
+      "tactic": "Command and Control",
+      "technique": "T1071",
+      "sub_techniques": ["T1071.001", "T1071.004"],
+      "indicators": [
+        "Periodic beaconing to external IP",
+        "DNS-based C2 communication",
+        "HTTP/HTTPS tunneling to suspicious domains",
+        "Cobalt Strike or Metasploit signatures"
+      ],
+      "log_patterns": [
+        "beacon.*(?:interval|periodic|heartbeat)",
+        "dns.*(?:tunnel|exfil|high.*frequency)",
+        "(?:cobalt.*strike|meterpreter|metasploit)"
+      ],
+      "severity": "critical"
+    },
+    {
+      "id": "AP-008",
+      "name": "Persistence Mechanism",
+      "tactic": "Persistence",
+      "technique": "T1053",
+      "sub_techniques": ["T1053.005", "T1547.001"],
+      "indicators": [
+        "Scheduled task creation",
+        "Registry run key modification",
+        "Service creation for persistence",
+        "Cron job addition"
+      ],
+      "log_patterns": [
+        "schtasks.*(?:/create|/change)",
+        "registry.*(?:run|runonce).*(?:add|modify)",
+        "sc.*(?:create|config).*(?:binpath|start=auto)",
+        "crontab.*(?:-e|added|modified)"
+      ],
+      "severity": "high"
+    }
+  ]
+}

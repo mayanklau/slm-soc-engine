@@ -1,0 +1,111 @@
+# SLM SOC Engine Configuration
+system:
+  name: "SLM SOC Engine v3"
+  version: "3.0.0"
+  log_level: "INFO"
+
+ingestion:
+  # Target: ~1000 EPS, scalable to 10k
+  max_eps: 1000
+  batch_size: 100
+  batch_timeout_ms: 500
+  sources:
+    kafka:
+      bootstrap_servers: "localhost:9092"
+      topics: ["soc-raw-logs"]
+      consumer_group: "soc-ingestion"
+    syslog:
+      host: "0.0.0.0"
+      port: 514
+      protocol: "udp"  # udp | tcp
+    file:
+      watch_dirs: ["./data/sample_logs"]
+      patterns: ["*.log", "*.json", "*.csv"]
+
+normalization:
+  # OCSF standard
+  schema_version: "1.1.0"
+  enrichment:
+    geoip: true
+    threat_intel: true
+    asset_context: true
+
+storage:
+  vector_db:
+    provider: "chromadb"
+    host: "localhost"
+    port: 8000
+    collection: "soc_logs"
+    embedding_model: "all-MiniLM-L6-v2"
+    embedding_dim: 384
+  graph_db:
+    provider: "neo4j"
+    uri: "bolt://localhost:7687"
+    user: "neo4j"
+    password: "changeme"
+  cache:
+    provider: "redis"
+    url: "redis://localhost:6379"
+    ttl_seconds: 3600
+    max_memory: "2gb"
+
+rag:
+  chunking:
+    strategies:
+      - name: "time_window"
+        window_size_seconds: 300
+      - name: "session_based"
+        session_timeout_seconds: 1800
+      - name: "attack_chain"
+        correlation_window_seconds: 600
+    default_strategy: "time_window"
+  retrieval:
+    similarity_algorithm: "cosine"  # cosine | dot_product | euclidean
+    top_k: 20
+    score_threshold: 0.65
+  ranking:
+    weights:
+      similarity_score: 0.4
+      threat_relevance: 0.35
+      time_proximity: 0.25
+
+slm:
+  base_model: "distilbert-base-uncased"
+  security_vocab_size: 2048
+  max_sequence_length: 512
+  training:
+    token_budgets: [30_000_000, 60_000_000, 90_000_000]
+    batch_size: 32
+    learning_rate: 0.00005
+    epochs: 10
+    warmup_steps: 1000
+
+agents:
+  triage:
+    enabled: true
+    confidence_threshold: 0.7
+    max_reasoning_steps: 5
+  threat_hunter:
+    enabled: true
+    hunt_interval_seconds: 300
+    pattern_lookback_hours: 24
+  forensics:
+    enabled: true
+    max_depth: 10
+    react_max_iterations: 8
+  detection:
+    enabled: true
+    rule_engine: true
+    anomaly_detection: true
+    deep_thinking_ratio: 0.3
+
+api:
+  host: "0.0.0.0"
+  port: 8080
+  cors_origins: ["*"]
+  rate_limit: 100  # requests per minute
+
+metrics:
+  prometheus:
+    enabled: true
+    port: 9090
